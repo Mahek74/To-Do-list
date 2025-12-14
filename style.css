@@ -1,0 +1,167 @@
+body {
+    background: linear-gradient(135deg, #106ed2, #003B5B);
+    font-family: Poppins, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #fff;
+    margin: 0;
+    transition: .4s;
+  }
+  
+  .light-mode {
+    background: #f2f2f2;
+    color: #413557;
+  }
+  
+  .todo-container {
+    width: 85%;
+    max-width: 800px;
+    padding: 25px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(25px);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.25);
+  }
+  
+  .task-item {
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+  }
+  
+  .task-item input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+  
+  .task-item.completed span.text {
+    text-decoration: line-through;
+    opacity: .6;
+  }
+  
+  .priority {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  
+  .priority.LOW { background: #39ff14; color: #000; }
+  .priority.MEDIUM { background: #ffd900; color: #000; }
+  .priority.HIGH { background: #ff004c; color: #fff; }
+  
+  .star,
+  .delete-btn {
+    cursor: pointer;
+    font-size: 18px;
+    border: none;
+    background: none;
+    color: #fff;
+  }
+  
+  .star.active {
+    color: #cab645;
+  }
+  
+  .filters {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+  }
+  
+  .filter-btn {
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    background: #390c4944;
+    color: #fff;
+  }
+  
+  .filter-btn.active {
+    background: #00eaff;
+  }
+  /* Smooth fade + slide animation for new tasks */
+@keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(15px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  .task-item {
+    animation: slideIn 0.35s ease forwards;
+    transition: transform 0.2s ease, box-shadow 0.25s ease;
+  }
+  
+  .task-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+  }
+  
+  /* Input animation glow */
+  input, select {
+    padding: 12px;
+    border-radius: 10px;
+    outline: none;
+    border: none;
+    background: rgba(51, 26, 87, 0.15);
+    color: #12dddd;
+    transition: 0.3s;
+  }
+  
+  input:focus, select:focus {
+    background: rgba(115, 66, 66, 0.25);
+    box-shadow: 0 0 10px #00eaff;
+  }
+  
+  /* Search box stylish animation */
+  #searchBox {
+    width: 200px;
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+  }
+  
+  #searchBox:focus {
+    width: 350px;
+  }
+  
+  /* Date picker glowing animation */
+  #taskDate:focus {
+    box-shadow: 0 0 12px #2affff;
+    background: rgba(119, 79, 79, 0.3);
+  }
+  
+  /* Placeholder hover animation */
+  input::placeholder {
+    transition: opacity .25s ease;
+  }
+  input:focus::placeholder {
+    opacity: 0.3;
+  }
+  
+  /* Add Task button hover pulse */
+  #addTask {
+    background: linear-gradient(to right, #00f0ff, #ff00f0);
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.25s ease;
+  }
+  
+  #addTask:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 15px #00eaff;
+  }
+  
+  
